@@ -1,6 +1,9 @@
 # setup-codewiki.ps1
 # Run this once to configure the local CodeWiki CLI and generate docs.
-# Usage: .\setup-codewiki.ps1 -ApiKey "sk-ant-..."
+# Usage: .\setup-codewiki.ps1 -ApiKey "<your Vercel AI Gateway API key>"
+# Model calls go through Vercel AI Gateway, which speaks the Anthropic
+# Messages format at https://ai-gateway.vercel.sh. Model names are gateway
+# creator/model slugs.
 
 param(
     [Parameter(Mandatory=$true)]
@@ -9,14 +12,15 @@ param(
 
 $CODEWIKI = "C:\Users\yurik\AppData\Roaming\Python\Python314\Scripts\codewiki.exe"
 $REPO_DIR = $PSScriptRoot  # this file is in the repo root
-$MODEL = "claude-sonnet-5"                     # one place to change the main model
-$FALLBACK_MODEL = "claude-haiku-4-5-20251001"
+$GATEWAY_URL = "https://ai-gateway.vercel.sh"
+$MODEL = "anthropic/claude-sonnet-5"           # one place to change the main model
+$FALLBACK_MODEL = "anthropic/claude-haiku-4.5"
 
-Write-Host "Configuring CodeWiki with Anthropic..." -ForegroundColor Cyan
+Write-Host "Configuring CodeWiki with Claude via Vercel AI Gateway..." -ForegroundColor Cyan
 
 & $CODEWIKI config set `
     --api-key $ApiKey `
-    --base-url "https://api.anthropic.com" `
+    --base-url $GATEWAY_URL `
     --provider anthropic `
     --main-model $MODEL `
     --cluster-model $MODEL `
