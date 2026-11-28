@@ -1,16 +1,29 @@
 # setup-codewiki.ps1
 # Run this once to configure the local CodeWiki CLI and generate docs.
 # Usage: .\setup-codewiki.ps1 -ApiKey "<your Vercel AI Gateway API key>"
+#        Add -CodeWikiPath "<path to codewiki.exe>" if codewiki is not on your PATH.
 # Model calls go through Vercel AI Gateway, which speaks the Anthropic
 # Messages format at https://ai-gateway.vercel.sh. Model names are gateway
 # creator/model slugs.
 
 param(
     [Parameter(Mandatory=$true)]
-    [string]$ApiKey
+    [string]$ApiKey,
+
+    # Full path to the codewiki executable. Defaults to whatever is on PATH.
+    [string]$CodeWikiPath
 )
 
-$CODEWIKI = "C:\Users\yurik\AppData\Roaming\Python\Python314\Scripts\codewiki.exe"
+if ($CodeWikiPath) {
+    $CODEWIKI = $CodeWikiPath
+} else {
+    $found = Get-Command codewiki -ErrorAction SilentlyContinue
+    if (-not $found) {
+        Write-Host "codewiki was not found on PATH. Install CodeWiki or pass -CodeWikiPath <path>." -ForegroundColor Red
+        exit 1
+    }
+    $CODEWIKI = $found.Source
+}
 $REPO_DIR = $PSScriptRoot  # this file is in the repo root
 $GATEWAY_URL = "https://ai-gateway.vercel.sh"
 $MODEL = "anthropic/claude-sonnet-5"           # one place to change the main model
