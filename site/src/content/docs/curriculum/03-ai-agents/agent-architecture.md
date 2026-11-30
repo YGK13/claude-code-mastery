@@ -143,7 +143,7 @@ def summarize_if_long(messages: list, client: anthropic.Anthropic, threshold: in
     keep = messages[-4:]
     
     summary_response = client.messages.create(
-        model="claude-haiku-4-5-20251001",  # cheap model for summarization
+        model="claude-haiku-5-5",  # cheap model for summarization
         max_tokens=1000,
         messages=[
             {
