@@ -87,7 +87,7 @@ import os
 import anthropic
 
 client = anthropic.Anthropic()
-MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5")  # one place to change the model
+MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")  # one place to change the model
 
 TOOLS = [
     {

@@ -234,7 +234,7 @@ Claude Code in CI can get expensive at scale. Control costs:
 1. **Use Haiku for simple checks** — it's 10x cheaper than Sonnet
 2. **Cache results** — if nothing changed in a directory, skip that check
 3. **Limit to changed files only** — use `git diff --name-only` to scope reviews
-4. **Cap the run** — add `--max-turns 5` (and `--model claude-haiku-4-5-20251001` for simple checks) to `claude_args`
+4. **Cap the run** — add `--max-turns 5` (and `--model claude-haiku-5-5` for simple checks) to `claude_args`
 
 ```bash
 # Only review TypeScript files that changed

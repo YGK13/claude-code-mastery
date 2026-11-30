@@ -15,7 +15,7 @@ import json
 import anthropic
 
 # Default model; override with the CLAUDE_MODEL environment variable.
-MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5")  # one place to change the model
+MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")  # one place to change the model
 
 # ============================================================
 # TOOL DEFINITIONS
