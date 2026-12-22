@@ -24,6 +24,7 @@ Standard: PortLev Engineering Standard v1.5 (master in YGK13/learn-portlev). A p
 2026-12-22: `npm audit --omit=dev` in `site/` reports 14 vulnerabilities (1 critical in astro, an XSS in server-side attribute spreading; this site is static and takes no user input). Clearing them needs `npm audit fix` and, for astro and sharp, a major upgrade with a visual check. Not done in this PR.
 
 ## Open for Yuri
+- The README says MIT, but there is no LICENSE file. Pick the copyright holder (Yuri Kruman or Grand Kru Ventures) and add it.
 - Which Vercel project serves learn.portlev.com? `site/astro.config.mjs` claims that host and YGK13/learn-portlev also uses it.
 - Is the founding cohort still open at $2,500? The site says it is live.
 - The comparison table in `cohort.md` states other providers' prices with no source.
