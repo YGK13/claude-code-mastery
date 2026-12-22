@@ -34,6 +34,7 @@ logger = logging.getLogger(__name__)
 # CONSTANTS
 # ============================================================
 MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5")  # override with CLAUDE_MODEL
+MAX_TURNS = 10  # an agent loop always has a hard stop
 MAX_TOKENS = 4096
 MAX_RETRIES = 3
 
@@ -175,7 +176,7 @@ def run_agent(task: str) -> str:
 
     logger.info(f"Starting agent | task: {task[:100]}...")
 
-    while True:
+    for _ in range(MAX_TURNS):
         response = call_claude(client, messages)
 
         if response.stop_reason == "tool_use":
@@ -207,6 +208,8 @@ def run_agent(task: str) -> str:
         else:
             logger.warning(f"Unexpected stop_reason: {response.stop_reason}")
             return f"Agent stopped unexpectedly: {response.stop_reason}"
+
+    return f"Stopped after {MAX_TURNS} turns without a final answer."
 
 
 # ============================================================

@@ -30,7 +30,7 @@ description: Honest read on who gets value from this curriculum and who should g
 
 ## The honest economic case
 
-If you bill $500/hour and you automate **two hours a week** of repetitive work for yourself, you have recovered the cost of the cohort ($2,500) in five weeks. Everything after that is pure margin for the rest of your career.
+If you bill $500/hour and you automate **two hours a week** of repetitive work for yourself, you have recovered the cost of the cohort ($2,500) in under three weeks. Everything after that is pure margin for the rest of your career.
 
 If you build something your team can use, the math compounds. If you build something your clients can use, you've just created a new product line.
 

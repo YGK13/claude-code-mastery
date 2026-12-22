@@ -213,4 +213,4 @@ echo "All agents complete."
 
 ---
 
-Next: [CI/CD Integration](./cicd-integration.md)
+Next: [CI/CD Integration](/curriculum/04-workflows-automation/cicd-integration/)

@@ -259,4 +259,4 @@ You don't need to code the chain — Claude will chain them automatically if the
 
 ---
 
-Next: [Agent Architecture](./agent-architecture.md)
+Next: [Agent Architecture](/curriculum/03-ai-agents/agent-architecture/)

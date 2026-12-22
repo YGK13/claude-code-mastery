@@ -196,4 +196,4 @@ You can prompt Claude Code to create the index:
 
 ---
 
-Next: [Next.js Apps](./nextjs-apps.md)
+Next: [Next.js Apps](/curriculum/02-building-web-apps/nextjs-apps/)

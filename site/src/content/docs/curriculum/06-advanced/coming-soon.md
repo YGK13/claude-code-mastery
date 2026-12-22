@@ -7,7 +7,7 @@ description: Skills, slash commands, context management, production deployment p
 
 This module is the deep end. It assumes you've shipped at least one working app or agent and you want to move from "I can build things" to "I run a small AI production system."
 
-It's actively being written. Topics that will land in the next few weeks:
+It's being written. A first draft of 3 of these topics is [on GitHub](https://github.com/YGK13/claude-code-mastery/tree/master/modules/06-advanced-patterns). Planned topics:
 
 - **Skills and slash commands** — package your repeated workflows as reusable Claude Code commands
 - **Context management** — how to keep agents reliable when the conversation gets long
@@ -24,4 +24,4 @@ If you're working through the free curriculum, the [LinkedIn account](https://li
 
 ## In the meantime
 
-The [founding cohort](/cohort/) covers the topics above as part of the 3-month program, with hands-on workshops and 1:1 coaching on whichever ones apply to your specific work. 4 of 8 spots remain.
+The [founding cohort](/cohort/) covers the topics above as part of the 3-month program, with hands-on workshops and 1:1 coaching on whichever ones apply to your specific work.

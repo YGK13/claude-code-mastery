@@ -1,6 +1,6 @@
 ---
 title: The Cohort
-description: Build With AI — the 3-month founding cohort with Yuri Kruman and ForwardShare Partners. $2,500. 4 of 8 spots remaining.
+description: Build With AI — the 3-month founding cohort with Yuri Kruman and ForwardShare Partners. $2,500.
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
@@ -10,7 +10,7 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 Learn to build real AI-powered products in just three months through hands-on design, expert mentorship and a tight-knit peer community.
 
 <div class="cohort-callout">
-**$2,500 for the founding cohort.** Pricing nearly doubles for cohort #2 ($4,500). Only **4 of 8 spots remain.** [Apply now →](https://forwardshare.co/executive-ai-cohort-forward-achieve-forward-share-ventures)
+**$2,500 for the founding cohort.** Pricing nearly doubles for cohort #2 ($4,500). [Apply now →](https://forwardshare.co/executive-ai-cohort-forward-achieve-forward-share-ventures)
 </div>
 
 ## What you get
@@ -74,9 +74,9 @@ The only options with **both** live expert access **and** a peer cohort are 1:1 
 
 - 3x Chief Human Resources Officer (50 to 50,000-employee companies)
 - AI model trainer under paid contract at **Meta, Microsoft and OpenAI** (not a course badge — actual training work)
-- 2,300+ executives coached over 15 years
-- Top 5 Global HR Thought Leader (Thinkers360, independently ranked)
-- Forbes, Fast Company and NBC contributor
+- 2,300+ executives coached since 2016
+- Top 10 Global HR Thought Leader (Thinkers360)
+- Bylines in Forbes, Fast Company and Entrepreneur
 - JD, Cardozo School of Law; BA Anthropology and Neuroscience, University of Pennsylvania
 - [LinkedIn](https://linkedin.com/in/yurikruman): 33,000+ followers, full career history, public recommendations
 
@@ -90,4 +90,3 @@ If you want to talk before committing, [book a 15-minute call with Yuri](https:/
 
 [**Apply to the founding cohort →**](https://forwardshare.co/executive-ai-cohort-forward-achieve-forward-share-ventures)
 
-4 of 8 spots remain.

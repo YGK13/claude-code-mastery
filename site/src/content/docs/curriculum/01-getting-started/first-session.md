@@ -181,4 +181,4 @@ Each prompt should take Claude Code about 30-60 seconds. You'll have three worki
 
 ---
 
-Next: [The CLAUDE.md File](./claude-md-guide.md)
+Next: [The CLAUDE.md File](/curriculum/01-getting-started/claude-md-guide/)

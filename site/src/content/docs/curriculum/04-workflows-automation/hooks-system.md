@@ -326,4 +326,4 @@ If a hook isn't firing, check:
 
 ---
 
-Next: [Multi-Agent Coordination](./multi-agent.md)
+Next: [Multi-Agent Coordination](/curriculum/04-workflows-automation/multi-agent/)

@@ -244,4 +244,4 @@ server.setRequestHandler(ListPromptsRequestSchema, async () => ({
 
 ---
 
-Next module: [Advanced Patterns](../06-advanced-patterns/README.md)
+Next module: [Advanced Patterns](/curriculum/06-advanced/coming-soon/)

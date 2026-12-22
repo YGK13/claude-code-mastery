@@ -233,4 +233,4 @@ def execute_tool_with_logging(name: str, inputs: dict) -> str:
 
 ---
 
-Next module: [Workflows and Automation](../04-workflows-automation/README.md)
+Next module: [Workflows and Automation](/curriculum/04-workflows-automation/overview/)

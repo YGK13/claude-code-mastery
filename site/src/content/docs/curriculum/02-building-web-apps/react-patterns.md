@@ -190,4 +190,4 @@ Example:
 
 ---
 
-Next module: [AI Agents](../03-ai-agents/README.md)
+Next module: [AI Agents](/curriculum/03-ai-agents/overview/)
