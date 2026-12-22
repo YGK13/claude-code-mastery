@@ -19,6 +19,10 @@ Standard: PortLev Engineering Standard v1.5 (master in YGK13/learn-portlev). A p
 - S5: the site sets no security headers. A CSP needs hashes for Starlight's inline scripts and has to be tried on a preview.
 - V1: no typecheck. L3 and L9 are not written. CI is off while GitHub Actions is off.
 
+## Open: dependencies
+
+2026-12-22: `npm audit --omit=dev` in `site/` reports 14 vulnerabilities (1 critical in astro, an XSS in server-side attribute spreading; this site is static and takes no user input). Clearing them needs `npm audit fix` and, for astro and sharp, a major upgrade with a visual check. Not done in this PR.
+
 ## Open for Yuri
 - Which Vercel project serves learn.portlev.com? `site/astro.config.mjs` claims that host and YGK13/learn-portlev also uses it.
 - Is the founding cohort still open at $2,500? The site says it is live.
