@@ -3,7 +3,7 @@ title: Curated reading
 description: The best external resources on Claude Code, AI agents and shipping AI products as a non-engineer. Hand-picked, annotated, kept current.
 ---
 
-This is an editorial list, not a link dump. Every item is here because Yuri or a cohort member found it genuinely useful and explained why.
+This is an editorial list, not a link dump. Every item is here because Yuri found it useful.
 
 ## Foundational reading on Claude Code
 
@@ -18,7 +18,6 @@ This is an editorial list, not a link dump. Every item is here because Yuri or a
 
 ## Thinking about AI as a business operator
 
-- **[The AI Wage Gap](https://aiwagegap.com)** — Yuri's ongoing work on what AI does to mid-career compensation. Frames *why* you're building, not just *how*.
 - **[Every — How I AI](https://every.to/p/how-i-ai)** — Senior operators sharing real workflows, not theoretical frameworks.
 
 ## Newsletters worth the inbox space
@@ -29,4 +28,4 @@ This is an editorial list, not a link dump. Every item is here because Yuri or a
 
 ---
 
-**Missing a great resource?** Cohort members can submit additions via the cohort Slack. Once a resource lands here, it becomes part of the curriculum for everyone.
+**Missing a great resource?** [Open an issue on GitHub](https://github.com/YGK13/claude-code-mastery/issues).

@@ -253,4 +253,4 @@ echo "Reviewing: $CHANGED_TS"
 
 ---
 
-Next module: [MCP Integrations](../05-mcp-integrations/README.md)
+Next module: [MCP Integrations](/curriculum/05-mcp-integrations/overview/)

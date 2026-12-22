@@ -105,7 +105,7 @@ That's it. Claude Code will create, edit and run code directly in your project.
 
 ## The Instructor
 
-**Yuri Kruman** has trained AI use at Meta, Microsoft and OpenAI. He builds production AI agents, automation systems and web apps using Claude Code daily. This curriculum reflects real production patterns — not academic exercises.
+**Yuri Kruman** has worked as an AI trainer for Meta, Microsoft and OpenAI. He builds production AI agents, automation systems and web apps using Claude Code daily. This curriculum reflects real production patterns — not academic exercises.
 
 - [LinkedIn](https://linkedin.com/in/yurikruman)
 - [Website](https://portlev.com)

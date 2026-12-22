@@ -199,4 +199,4 @@ Write one prompt per step. The entire app should take 15–20 minutes end-to-end
 
 ---
 
-Next: [React Patterns](./react-patterns.md)
+Next: [React Patterns](/curriculum/02-building-web-apps/react-patterns/)

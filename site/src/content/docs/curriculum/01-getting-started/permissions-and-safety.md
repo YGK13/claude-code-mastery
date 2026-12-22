@@ -186,4 +186,4 @@ This is another reason to use git from day one in every project: it's your undo 
 
 ---
 
-Next module: [Building Web Apps](../02-building-web-apps/README.md)
+Next module: [Building Web Apps](/curriculum/02-building-web-apps/overview/)

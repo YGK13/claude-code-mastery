@@ -144,4 +144,4 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ---
 
-Next: [Your First Session](./first-session.md)
+Next: [Your First Session](/curriculum/01-getting-started/first-session/)

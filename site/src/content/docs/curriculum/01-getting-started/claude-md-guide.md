@@ -216,4 +216,4 @@ Claude Code's response will show you exactly what it understood and what gaps ex
 
 ---
 
-Next: [Permissions and Safety](./permissions-and-safety.md)
+Next: [Permissions and Safety](/curriculum/01-getting-started/permissions-and-safety/)

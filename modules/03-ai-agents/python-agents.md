@@ -28,6 +28,7 @@ import anthropic
 
 client = anthropic.Anthropic()
 MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5")  # one place to change the model
+MAX_TURNS = 10  # an agent loop always has a hard stop
 
 def ask(question: str) -> str:
     response = client.messages.create(
@@ -97,11 +98,33 @@ def get_current_time() -> str:
     from datetime import datetime
     return datetime.now().isoformat()
 
+# Never pass model output to eval(), even with builtins removed: text the agent
+# reads could steer it into running code on your machine. Parse it instead.
+import ast
+import operator
+
+_OPS = {
+    ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+    ast.Div: operator.truediv, ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod, ast.Pow: operator.pow, ast.USub: operator.neg,
+}
+
+def _evaluate(node):
+    """Walk the parsed expression. Only numbers and the operators above are allowed."""
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        return node.value
+    if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
+        left, right = _evaluate(node.left), _evaluate(node.right)
+        if isinstance(node.op, ast.Pow) and (abs(right) > 1000 or abs(left) > 10**6):
+            raise ValueError("power too large")
+        return _OPS[type(node.op)](left, right)
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _OPS:
+        return _OPS[type(node.op)](_evaluate(node.operand))
+    raise ValueError("only numbers and + - * / // % ** are allowed")
+
 def calculate(expression: str) -> str:
     try:
-        # Safe eval: only allows math operations
-        result = eval(expression, {"__builtins__": {}}, {})
-        return str(result)
+        return str(_evaluate(ast.parse(expression, mode="eval").body))
     except Exception as e:
         return f"Error: {e}"
 
@@ -122,7 +145,7 @@ def run_agent(user_message: str) -> str:
     """Run the agent until it produces a final text response."""
     messages = [{"role": "user", "content": user_message}]
     
-    while True:
+    for _ in range(MAX_TURNS):
         response = client.messages.create(
             model=MODEL,
             max_tokens=4096,
@@ -156,6 +179,8 @@ def run_agent(user_message: str) -> str:
                 if hasattr(block, "text"):
                     return block.text
             return ""
+
+    return f"Stopped after {MAX_TURNS} turns without a final answer."
 
 if __name__ == "__main__":
     result = run_agent("What time is it right now, and what is 2 to the power of 32?")

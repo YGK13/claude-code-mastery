@@ -87,4 +87,4 @@ Thousands of MCP servers are publicly available. Browse them at:
 
 ---
 
-Next: [Installing MCP Servers](./installing-mcp-servers.md)
+Next: [Installing MCP Servers](/curriculum/05-mcp-integrations/installing-mcp-servers/)

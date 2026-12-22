@@ -202,4 +202,4 @@ This lists all connected MCP servers and their available tools.
 
 ---
 
-Next: [Building Custom MCP](./building-custom-mcp.md)
+Next: [Building Custom MCP](/curriculum/05-mcp-integrations/building-custom-mcp/)

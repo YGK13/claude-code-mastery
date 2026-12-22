@@ -9,13 +9,17 @@ Requirements:
     export ANTHROPIC_API_KEY=sk-ant-...
 """
 
+import ast
+import json
+import math
+import operator
 import os
 import sys
-import json
 import anthropic
 
 # Default model; override with the CLAUDE_MODEL environment variable.
 MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5")  # one place to change the model
+MAX_TURNS = 10  # an agent loop always has a hard stop
 
 # ============================================================
 # TOOL DEFINITIONS
@@ -24,16 +28,16 @@ MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5")  # one place to change the 
 TOOLS = [
     {
         "name": "calculate",
-        "description": """Evaluates a Python math expression and returns the numeric result.
+        "description": """Evaluates a math expression and returns the numeric result.
         Use this for any arithmetic, algebra, or mathematical computation.
-        Examples: '2 ** 32', '(100 * 1.07) ** 5', 'sum([1,2,3,4,5])'
+        Examples: '2 ** 32', '(100 * 1.07) ** 5', 'sum(1, 2, 3, 4, 5)'
         Do NOT use for string operations or non-math expressions.""",
         "input_schema": {
             "type": "object",
             "properties": {
                 "expression": {
                     "type": "string",
-                    "description": "A valid Python math expression"
+                    "description": "A math expression, such as sqrt(2) * pi"
                 }
             },
             "required": ["expression"]
@@ -60,21 +64,38 @@ TOOLS = [
 # TOOL IMPLEMENTATIONS
 # ============================================================
 
+_OPS = {
+    ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+    ast.Div: operator.truediv, ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod, ast.Pow: operator.pow, ast.USub: operator.neg,
+}
+
+def _evaluate(node):
+    """Walk the parsed expression. Only numbers and the operators above are allowed."""
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        return node.value
+    if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
+        left, right = _evaluate(node.left), _evaluate(node.right)
+        if isinstance(node.op, ast.Pow) and (abs(right) > 1000 or abs(left) > 10**6):
+            raise ValueError("power too large")
+        return _OPS[type(node.op)](left, right)
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _OPS:
+        return _OPS[type(node.op)](_evaluate(node.operand))
+    if isinstance(node, ast.Name) and node.id in ("pi", "e", "tau"):
+        return getattr(math, node.id)
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _FUNCTIONS:
+        return _FUNCTIONS[node.func.id](*[_evaluate(a) for a in node.args])
+    raise ValueError("only numbers, math functions and + - * / // % ** are allowed")
+
+
+_FUNCTIONS = {k: v for k, v in vars(math).items() if callable(v) and k not in ("factorial", "perm", "comb", "prod")}
+_FUNCTIONS.update(abs=abs, round=round, min=min, max=max, sum=lambda *a: sum(a))
+
+
 def calculate(expression: str) -> str:
-    """Safely evaluates a math expression."""
-    # Whitelist only math-safe names
-    safe_names = {
-        k: v for k, v in vars(__import__("math")).items()
-        if not k.startswith("_")
-    }
-    safe_names["sum"] = sum
-    safe_names["abs"] = abs
-    safe_names["round"] = round
-    safe_names["min"] = min
-    safe_names["max"] = max
+    """Evaluates a math expression without eval()."""
     try:
-        result = eval(expression, {"__builtins__": {}}, safe_names)
-        return str(result)
+        return str(_evaluate(ast.parse(expression, mode="eval").body))
     except Exception as e:
         return f"Error evaluating '{expression}': {e}"
 
@@ -110,7 +131,7 @@ def run_agent(question: str) -> str:
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     messages = [{"role": "user", "content": question}]
 
-    while True:
+    for _ in range(MAX_TURNS):
         response = client.messages.create(
             model=MODEL,
             max_tokens=1024,
@@ -143,6 +164,8 @@ def run_agent(question: str) -> str:
                 if hasattr(block, "text"):
                     return block.text
             return "(no response)"
+
+    return f"Stopped after {MAX_TURNS} turns without a final answer."
 
 
 # ============================================================

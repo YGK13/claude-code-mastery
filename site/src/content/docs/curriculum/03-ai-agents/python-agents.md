@@ -33,6 +33,7 @@ import anthropic
 
 client = anthropic.Anthropic()
 MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5")  # one place to change the model
+MAX_TURNS = 10  # an agent loop always has a hard stop
 
 def ask(question: str) -> str:
     response = client.messages.create(
@@ -148,7 +149,7 @@ def run_agent(user_message: str) -> str:
     """Run the agent until it produces a final text response."""
     messages = [{"role": "user", "content": user_message}]
     
-    while True:
+    for _ in range(MAX_TURNS):
         response = client.messages.create(
             model=MODEL,
             max_tokens=4096,
@@ -182,6 +183,8 @@ def run_agent(user_message: str) -> str:
                 if hasattr(block, "text"):
                     return block.text
             return ""
+
+    return f"Stopped after {MAX_TURNS} turns without a final answer."
 
 if __name__ == "__main__":
     result = run_agent(
@@ -296,4 +299,4 @@ The system prompt is the "soul" of the agent. Spend time on it.
 
 ---
 
-Next: [Tool Use Patterns](./tool-use-patterns.md)
+Next: [Tool Use Patterns](/curriculum/03-ai-agents/tool-use-patterns/)

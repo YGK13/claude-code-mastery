@@ -103,6 +103,8 @@ export default defineConfig({
           items: [
             { label: 'Overview', slug: 'curriculum/05-mcp-integrations/overview' },
             { label: 'What is MCP', slug: 'curriculum/05-mcp-integrations/what-is-mcp' },
+            { label: 'Installing MCP servers', slug: 'curriculum/05-mcp-integrations/installing-mcp-servers' },
+            { label: 'Building a custom MCP server', slug: 'curriculum/05-mcp-integrations/building-custom-mcp' },
           ],
         },
         {
