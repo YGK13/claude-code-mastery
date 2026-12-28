@@ -27,7 +27,7 @@ import os
 import anthropic
 
 client = anthropic.Anthropic()
-MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5")  # one place to change the model
+MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")  # one place to change the model
 
 def ask(question: str) -> str:
     response = client.messages.create(
@@ -57,7 +57,7 @@ import anthropic
 import json
 
 client = anthropic.Anthropic()
-MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5")
+MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
 
 # ============================================================
 # Tool definitions — what Claude is allowed to do
@@ -182,7 +182,7 @@ This loop is the foundation of every agent. Everything else is just tools.
 
 ```
 > Build a Python file called research_agent.py that is an AI agent using the 
-  Anthropic Python SDK (claude-sonnet-5 model, kept in a MODEL constant).
+  Anthropic Python SDK (claude-sonnet-5-5 model, kept in a MODEL constant).
   
   The agent should have two tools:
   1. web_search(query: str) — searches the web using the SerpAPI (use the 

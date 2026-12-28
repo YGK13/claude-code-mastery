@@ -151,7 +151,7 @@ The server is connected but the tool call is failing. Check:
 
 1. Check your internet connection — Claude Code streams responses
 2. Check the [Anthropic status page](https://status.anthropic.com) for outages
-3. Switch to a faster model: `claude --model claude-haiku-4-5-20251001` (much faster, less capable)
+3. Switch to a faster model: `claude --model claude-haiku-5-5` (much faster, less capable)
 4. Reduce context: use `/clear` to wipe history and re-read only necessary files
 
 ### Claude is reading too many files

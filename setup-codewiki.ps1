@@ -26,8 +26,8 @@ if ($CodeWikiPath) {
 }
 $REPO_DIR = $PSScriptRoot  # this file is in the repo root
 $GATEWAY_URL = "https://ai-gateway.vercel.sh"
-$MODEL = "anthropic/claude-sonnet-5"           # one place to change the main model
-$FALLBACK_MODEL = "anthropic/claude-haiku-4.5"
+$MODEL = "anthropic/claude-sonnet-5.5"           # one place to change the main model
+$FALLBACK_MODEL = "anthropic/claude-haiku-5.5"
 
 Write-Host "Configuring CodeWiki with Claude via Vercel AI Gateway..." -ForegroundColor Cyan
 
